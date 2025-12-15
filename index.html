@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Client Review</title>
+
+<!-- EmailJS -->
+<script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+
+<style>
+:root{
+  --accent:#60a5fa;
+  --gold:#facc15;
+}
+
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  min-height:100vh;
+  font-family:Poppins,system-ui;
+  background:
+    radial-gradient(circle at top,#0f172a,#020617),
+    radial-gradient(circle at bottom,#020617,#020617);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:white;
+}
+
+.container{
+  width:100%;
+  max-width:430px;
+  padding:22px;
+}
+
+.card{
+  background:linear-gradient(145deg,rgba(255,255,255,.12),rgba(255,255,255,.04));
+  backdrop-filter:blur(22px);
+  border-radius:26px;
+  padding:26px;
+  border:1px solid rgba(255,255,255,.18);
+  box-shadow:0 25px 60px rgba(0,0,0,.65),0 0 40px rgba(96,165,250,.35);
+}
+
+.logo{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  margin-bottom:18px;
+}
+.logo img{
+  width:58px;height:58px;border-radius:50%;
+  padding:4px;
+  background:radial-gradient(circle,#60a5fa,transparent);
+}
+.logo h2{margin:0;font-size:18px}
+.logo small{opacity:.7}
+
+label{font-size:12px;opacity:.8}
+input,textarea{
+  width:100%;
+  padding:14px;
+  margin:6px 0 16px;
+  border-radius:16px;
+  background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.15);
+  color:white;
+  outline:none;
+  transition:.3s;
+}
+input:focus,textarea:focus{
+  border-color:var(--accent);
+  box-shadow:0 0 0 2px rgba(96,165,250,.25);
+}
+textarea{resize:none}
+
+.rating-group{margin-bottom:16px}
+.rating-title{font-size:13px;margin-bottom:4px}
+.stars{display:flex;gap:8px}
+.star{
+  font-size:24px;
+  cursor:pointer;
+  color:#555;
+  transition:.2s;
+}
+.star:hover{transform:scale(1.2)}
+.star.active{color:var(--gold)}
+
+button{
+  width:100%;
+  padding:16px;
+  border-radius:18px;
+  border:none;
+  font-size:16px;
+  font-weight:600;
+  color:white;
+  background:linear-gradient(135deg,#3b82f6,#60a5fa);
+  cursor:pointer;
+  box-shadow:0 12px 25px rgba(59,130,246,.4);
+  transition:.3s;
+}
+button:hover{
+  transform:translateY(-2px);
+  box-shadow:0 18px 35px rgba(59,130,246,.55);
+}
+button.loading{
+  pointer-events:none;
+  background:linear-gradient(135deg,#334155,#475569);
+}
+button.loading::after{
+  content:"";
+  width:18px;height:18px;
+  border:2px solid rgba(255,255,255,.4);
+  border-top:2px solid white;
+  border-radius:50%;
+  display:inline-block;
+  margin-left:10px;
+  animation:spin 1s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* SUCCESS */
+#successOverlay{
+  position:fixed;
+  inset:0;
+  background:rgba(2,6,23,.75);
+  backdrop-filter:blur(10px);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  z-index:999;
+}
+#successOverlay.show{display:flex}
+
+.success-box{
+  background:linear-gradient(145deg,rgba(255,255,255,.12),rgba(255,255,255,.04));
+  border:1px solid rgba(255,255,255,.18);
+  padding:30px 26px;
+  border-radius:24px;
+  text-align:center;
+  animation:pop .5s ease;
+}
+@keyframes pop{
+  from{transform:scale(.85);opacity:0}
+  to{transform:scale(1);opacity:1}
+}
+.checkmark{
+  width:60px;height:60px;border-radius:50%;
+  background:linear-gradient(135deg,#22c55e,#4ade80);
+  display:flex;align-items:center;justify-content:center;
+  font-size:34px;margin:0 auto 14px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<div class="card">
+
+<div class="logo">
+  <img src="logodale.jpeg">
+  <div>
+    <h2>Blue Dale Constructions</h2>
+    <small>Client Review</small>
+  </div>
+</div>
+
+<form id="reviewForm">
+
+<label>Name</label>
+<input name="name" required>
+
+<label>Email</label>
+<input type="email" name="email" required>
+
+<label>Phone</label>
+<input name="phone" required>
+
+<div class="rating-group"><div class="rating-title">Curing</div><div class="stars" data-name="curing"></div></div>
+<div class="rating-group"><div class="rating-title">Work Quality</div><div class="stars" data-name="work_quality"></div></div>
+<div class="rating-group"><div class="rating-title">Staff Behaviour</div><div class="stars" data-name="staff_behaviour"></div></div>
+<div class="rating-group"><div class="rating-title">Site Cleaning</div><div class="stars" data-name="site_cleaning"></div></div>
+<div class="rating-group"><div class="rating-title">Creativity</div><div class="stars" data-name="creativity"></div></div>
+<div class="rating-group"><div class="rating-title">Overall Rating</div><div class="stars" data-name="overall"></div></div>
+
+<label>Comments</label>
+<textarea name="comments" rows="3"></textarea>
+
+<button type="submit">Submit Review</button>
+</form>
+
+</div>
+</div>
+
+<div id="successOverlay">
+  <div class="success-box">
+    <div class="checkmark">✓</div>
+    <h3>Review Submitted</h3>
+    <p>Thank you for your valuable feedback</p>
+  </div>
+</div>
+
+<script>
+/* STARS */
+document.querySelectorAll(".stars").forEach(box=>{
+  for(let i=1;i<=5;i++){
+    let s=document.createElement("span");
+    s.innerHTML="★";s.className="star";s.dataset.value=i;
+    box.appendChild(s);
+  }
+  box.addEventListener("click",e=>{
+    if(e.target.classList.contains("star")){
+      box.dataset.rating=e.target.dataset.value;
+      box.querySelectorAll(".star").forEach(st=>{
+        st.classList.toggle("active",st.dataset.value<=box.dataset.rating);
+      });
+    }
+  });
+});
+
+/* HAPTIC */
+function vibrate(p){if(navigator.vibrate)navigator.vibrate(p);}
+
+/* CONFIG */
+emailjs.init("yrdzyebZJ2WXG89PQ");
+const sheetURL="https://script.google.com/macros/s/AKfycbzYbfG1DCoHzUcNXgphENGYM3pU0mNeBKMU-XRDUGg7hMTdQZiFjxkpQRXatyH5E7Q/exec";
+
+document.getElementById("reviewForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  vibrate(30);
+
+  const f=e.target;
+  const btn=f.querySelector("button");
+  btn.classList.add("loading");
+  btn.textContent="Submitting";
+
+  const data={
+    name:f.name.value,
+    email:f.email.value,
+    phone:f.phone.value,
+    curing:document.querySelector('[data-name="curing"]').dataset.rating||0,
+    work_quality:document.querySelector('[data-name="work_quality"]').dataset.rating||0,
+    staff_behaviour:document.querySelector('[data-name="staff_behaviour"]').dataset.rating||0,
+    site_cleaning:document.querySelector('[data-name="site_cleaning"]').dataset.rating||0,
+    creativity:document.querySelector('[data-name="creativity"]').dataset.rating||0,
+    overall:document.querySelector('[data-name="overall"]').dataset.rating||0,
+    comments:f.comments.value
+  };
+
+  fetch(sheetURL,{method:"POST",body:JSON.stringify(data)});
+  emailjs.send("service_49gd74h","template_ccke4we",data);
+  
+  setTimeout(()=>{
+    vibrate([60,40,60]);
+    document.getElementById("successOverlay").classList.add("show");
+    f.reset();
+    document.querySelectorAll(".star").forEach(s=>s.classList.remove("active"));
+    btn.classList.remove("loading");
+    btn.textContent="Submit Review";
+  },1200);
+});
+</script>
+
+</body>
+</html>
